@@ -49,92 +49,71 @@ typedef struct {
 
 /* ===================== FONCTIONS ===================== */
 
-/* Cree les 60 cartes dans la pioche puis les melange */
-void creer_paquet(Partie *p) {
-    /* TODO */
+/* 1 - Melange un paquet */
+void melanger(Paquet *pq) {
+
 }
 
-/* Renvoie la carte du dessus de la pioche.
-   Si la pioche est vide : on garde la carte du dessus du puits,
-   le reste est melange et devient la pioche */
+/* 2 - Cree les 60 cartes dans la pioche puis les melange */
+void creer_paquet(Partie *p) {
+
+}
+
+/* 3 - Renvoie la carte du dessus de la pioche
+       (si la pioche est vide, le puits est melange et devient la pioche) */
 Carte piocher(Partie *p) {
     Carte c = {0, 0};
-    /* TODO */
+
     return c;
 }
 
-/* creer_paquet, 7 cartes par joueur, premiere carte sur le puits,
-   courant = 0, sens = 1, cumul = 0 */
+/* 4 - Prepare la partie : paquet, 7 cartes par joueur, premiere carte sur le puits */
 void init_partie(Partie *p, int nb_joueurs) {
-    /* TODO */
+
 }
 
-/* 1 si la carte peut etre posee :
-   - si cumul > 0 : +2 ou +4 sur un +2, seulement +4 sur un +4
-   - sinon : meme couleur, meme valeur, ou carte NOIR */
-int carte_jouable(Partie *p, Carte c) {
-    /* TODO */
-    return 0;
-}
-
-/* Passe au joueur suivant selon le sens */
-void joueur_suivant(Partie *p) {
-    /* TODO */
-}
-
-/* Pose les nb cartes choisies (meme valeur) sur le puits et applique l'effet :
-   +2 -> cumul += 2*nb, +4 -> cumul += 4*nb + choix couleur,
-   joker -> choix couleur (scanf), inversion -> sens change, passe -> saute nb joueurs.
-   Astuce : retirer les cartes de la main de l'indice le plus grand au plus petit */
-void poser_cartes(Partie *p, int indices[], int nb) {
-    /* TODO */
-}
-
-/* Affiche une carte avec printf, ex : "7 ROUGE", "+2 BLEU", "+4" */
+/* 5 - Affiche une carte, ex : "7 ROUGE", "+2 BLEU", "+4" */
 void afficher_carte(Carte c) {
-    /* TODO */
+
 }
 
-/* Affiche dans le terminal : carte du dessus, couleur a jouer,
-   joueur courant, sa main (avec les numeros des cartes), cumul */
+/* 6 - Affiche l'etat du jeu pour le joueur courant */
 void afficher_jeu(Partie *p) {
-    /* TODO */
+
 }
 
-/* Demande au joueur (scanf) les numeros des cartes qu'il veut poser.
-   Renvoie le nombre de cartes choisies */
-int lire_choix(Partie *p, int indices[]) {
-    /* TODO */
+/* 7 - Renvoie 1 si la carte peut etre posee, 0 sinon */
+int carte_jouable(Partie *p, Carte c) {
+
     return 0;
 }
 
-/* Un tour :
-   - si cumul > 0 et aucun +2/+4 jouable -> piocher cumul cartes, cumul = 0
-   - sinon si aucune carte jouable -> piocher jusqu'a pouvoir jouer
-   - lire_choix, verifier, poser_cartes
-   Renvoie 1 si le joueur n'a plus de cartes (il a gagne) */
+/* 8 - Passe au joueur suivant selon le sens */
+void joueur_suivant(Partie *p) {
+
+}
+
+/* 9 - Pose les cartes choisies sur le puits et applique leur effet */
+void poser_cartes(Partie *p, int indices[], int nb) {
+
+}
+
+/* 10 - Demande au joueur les cartes a poser, renvoie leur nombre */
+int lire_choix(Partie *p, int indices[]) {
+
+    return 0;
+}
+
+/* 11 - Deroule le tour du joueur courant, renvoie 1 s'il a gagne */
 int tour_de_jeu(Partie *p) {
-    /* TODO */
+
     return 0;
 }
 
 /* ===================== MAIN ===================== */
 
+/* 12 - Boucle principale du jeu */
 int main(void) {
-    Partie p;
-    int fini = 0;
 
-    srand(time(NULL));
-    init_partie(&p, 2);
-
-    while (!fini) {
-        afficher_jeu(&p);
-        fini = tour_de_jeu(&p);
-        if (!fini) {
-            joueur_suivant(&p);
-        }
-    }
-
-    printf("Le joueur %d a gagne !\n", p.courant + 1);
     return 0;
 }
