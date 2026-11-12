@@ -51,7 +51,15 @@ typedef struct {
 
 /* 1 - Melange un paquet */
 void melanger(Paquet *pq) {
+    int i, j;
+    Carte tmp;
 
+    for (i = 0; i < pq->nb; i++) {
+        j = rand() % pq->nb;
+        tmp = pq->cartes[i];
+        pq->cartes[i] = pq->cartes[j];
+        pq->cartes[j] = tmp;
+    }
 }
 
 /* 2 - Cree les 60 cartes dans la pioche puis les melange */
