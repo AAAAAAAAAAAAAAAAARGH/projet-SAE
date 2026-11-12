@@ -96,7 +96,36 @@ Carte piocher(Partie *p) {
 
 /* 4 - Prepare la partie : paquet, 7 cartes par joueur, premiere carte sur le puits */
 void init_partie(Partie *p, int nb_joueurs) {
+    int i, j;
+    Carte c;
 
+    creer_paquet(p);
+    p->nb_joueurs = nb_joueurs;
+    p->puits.nb = 0;
+
+    /* 7 cartes par joueur */
+    for (i = 0; i < nb_joueurs; i++) {
+        p->joueurs[i].nb = 0;
+        for (j = 0; j < NB_CARTES_DEPART; j++) {
+            p->joueurs[i].cartes[j] = piocher(p);
+            p->joueurs[i].nb++;
+        }
+    }
+
+    /* premiere carte sur le puits : on repioche tant qu'elle est incolore */
+    c = piocher(p);
+    p->puits.cartes[p->puits.nb] = c;
+    p->puits.nb++;
+    while (c.couleur == NOIR) {
+        c = piocher(p);
+        p->puits.cartes[p->puits.nb] = c;
+        p->puits.nb++;
+    }
+
+    p->couleur = c.couleur;
+    p->courant = 0;
+    p->sens = 1;
+    p->cumul = 0;
 }
 
 /* 5 - Affiche une carte, ex : "7 ROUGE", "+2 BLEU", "+4" */
