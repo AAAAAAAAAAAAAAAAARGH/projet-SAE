@@ -70,8 +70,27 @@ void creer_paquet(Partie *p) {
 /* 3 - Renvoie la carte du dessus de la pioche
        (si la pioche est vide, le puits est melange et devient la pioche) */
 Carte piocher(Partie *p) {
-    Carte c = {0, 0};
+    int i;
+    Carte dessus, c;
 
+    if (p->pioche.nb == 0) {
+        /* on garde la carte du dessus du puits */
+        dessus = p->puits.cartes[p->puits.nb - 1];
+
+        /* le reste du puits devient la pioche */
+        for (i = 0; i < p->puits.nb - 1; i++) {
+            p->pioche.cartes[i] = p->puits.cartes[i];
+        }
+        p->pioche.nb = p->puits.nb - 1;
+        melanger(&p->pioche);
+
+        /* le puits ne contient plus que la carte du dessus */
+        p->puits.cartes[0] = dessus;
+        p->puits.nb = 1;
+    }
+
+    p->pioche.nb--;
+    c = p->pioche.cartes[p->pioche.nb];
     return c;
 }
 
