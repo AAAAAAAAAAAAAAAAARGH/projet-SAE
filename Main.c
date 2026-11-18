@@ -108,10 +108,30 @@ void afficher_carte(Carte c) {
     }
 }
 
-/* Affiche dans le terminal : carte du dessus, couleur a jouer,
-   joueur courant, sa main (avec les numeros des cartes), cumul */
+/* 6 - Affiche l'etat du jeu pour le joueur courant */
 void afficher_jeu(Partie *p) {
-    /* TODO */
+    int i;
+    char *noms[4] = {"ROUGE", "BLEU", "VERT", "JAUNE"};
+    Paquet *main_j = &p->joueurs[p->courant];
+    printf("\n========================================\n");
+    printf("Tour du joueur %d\n", p->courant + 1);
+    for (i = 0; i < p->nb_joueurs; i++) {
+        if (i != p->courant) {
+            printf("  Joueur %d : %d cartes\n", i + 1, p->joueurs[i].nb);
+        }
+    }
+    printf("Carte du dessus : ");
+    afficher_carte(p->puits.cartes[p->puits.nb - 1]);
+    printf("  (couleur a jouer : %s)\n", noms[p->couleur]);
+    if (p->cumul > 0) {
+        printf("Attention : %d cartes a piocher en attente !\n", p->cumul);
+    }
+    printf("Votre main :\n");
+    for (i = 0; i < main_j->nb; i++) {
+        printf("  [%d] ", i);
+        afficher_carte(main_j->cartes[i]);
+        printf("\n");
+    }
 }
 
 /* Demande au joueur (scanf) les numeros des cartes qu'il veut poser.
