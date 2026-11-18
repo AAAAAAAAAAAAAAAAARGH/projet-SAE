@@ -127,15 +127,70 @@ void init_partie(Partie *p, int nb_joueurs) {
     p->sens = 1;
     p->cumul = 0;
 }
+/* 1 si la carte peut etre posee :
+   - si cumul > 0 : +2 ou +4 sur un +2, seulement +4 sur un +4
+   - sinon : meme couleur, meme valeur, ou carte NOIR */
+int carte_jouable(Partie *p, Carte c) {
+    /* TODO */
+    return 0;
+}
+
+/* Passe au joueur suivant selon le sens */
+void joueur_suivant(Partie *p) {
+    /* TODO */
+}
+
+/* Pose les nb cartes choisies (meme valeur) sur le puits et applique l'effet :
+   +2 -> cumul += 2*nb, +4 -> cumul += 4*nb + choix couleur,
+   joker -> choix couleur (scanf), inversion -> sens change, passe -> saute nb joueurs.
+   Astuce : retirer les cartes de la main de l'indice le plus grand au plus petit */
+void poser_cartes(Partie *p, int indices[], int nb) {
+    /* TODO */
+}
 
 /* 5 - Affiche une carte, ex : "7 ROUGE", "+2 BLEU", "+4" */
 void afficher_carte(Carte c) {
+    char *noms[4] = {"ROUGE", "BLEU", "VERT", "JAUNE"};
+
+    switch (c.valeur) {
+        case PLUS2 :     printf("+2"); break;
+        case INVERSION : printf("Inversion"); break;
+        case PASSE :     printf("Passe"); break;
+        case PLUS4 :     printf("+4"); break;
+        case JOKER :     printf("Joker"); break;
+        default :        printf("%d", c.valeur);
+    }
+
+    if (c.couleur != NOIR) {
+        printf(" %s", noms[c.couleur]);
+    }
 
 }
 
 /* 6 - Affiche l'etat du jeu pour le joueur courant */
 void afficher_jeu(Partie *p) {
-
+    int i;
+    char *noms[4] = {"ROUGE", "BLEU", "VERT", "JAUNE"};
+    Paquet *main_j = &p->joueurs[p->courant];
+    printf("\n========================================\n");
+    printf("Tour du joueur %d\n", p->courant + 1);
+    for (i = 0; i < p->nb_joueurs; i++) {
+        if (i != p->courant) {
+            printf("  Joueur %d : %d cartes\n", i + 1, p->joueurs[i].nb);
+        }
+    }
+    printf("Carte du dessus : ");
+    afficher_carte(p->puits.cartes[p->puits.nb - 1]);
+    printf("  (couleur a jouer : %s)\n", noms[p->couleur]);
+    if (p->cumul > 0) {
+        printf("Attention : %d cartes a piocher en attente !\n", p->cumul);
+    }
+    printf("Votre main :\n");
+    for (i = 0; i < main_j->nb; i++) {
+        printf("  [%d] ", i);
+        afficher_carte(main_j->cartes[i]);
+        printf("\n");
+    }
 }
 
 /* 7 - Renvoie 1 si la carte peut etre posee, 0 sinon */
