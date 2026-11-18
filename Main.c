@@ -195,9 +195,32 @@ void afficher_jeu(Partie *p) {
 
 /* 7 - Renvoie 1 si la carte peut etre posee, 0 sinon */
 int carte_jouable(Partie *p, Carte c) {
+    Carte dessus = p->puits.cartes[p->puits.nb - 1];
 
+    /* des +2 / +4 sont en attente : on ne peut que surencherir */
+    if (p->cumul > 0) {
+        if (dessus.valeur == PLUS2) {
+            return (c.valeur == PLUS2 || c.valeur == PLUS4);
+        }
+        if (dessus.valeur == PLUS4) {
+            return (c.valeur == PLUS4);
+        }
+        return 0;
+    }
+
+    /* cas normal */
+    if (c.couleur == NOIR) {
+        return 1;
+    }
+    if (c.couleur == p->couleur) {
+        return 1;
+    }
+    if (c.valeur == dessus.valeur) {
+        return 1;
+    }
     return 0;
 }
+
 
 /* 8 - Passe au joueur suivant selon le sens */
 void joueur_suivant(Partie *p) {
