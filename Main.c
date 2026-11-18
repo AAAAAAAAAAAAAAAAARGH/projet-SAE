@@ -224,7 +224,7 @@ int carte_jouable(Partie *p, Carte c) {
 
 /* 8 - Passe au joueur suivant selon le sens */
 void joueur_suivant(Partie *p) {
-
+    p->courant = (p->courant + p->sens + p->nb_joueurs) % p->nb_joueurs;
 }
 
 /* 9 - Pose les cartes choisies sur le puits et applique leur effet */
