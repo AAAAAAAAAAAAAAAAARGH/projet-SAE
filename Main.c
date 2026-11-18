@@ -90,9 +90,22 @@ void poser_cartes(Partie *p, int indices[], int nb) {
     /* TODO */
 }
 
-/* Affiche une carte avec printf, ex : "7 ROUGE", "+2 BLEU", "+4" */
+/* 5 - Affiche une carte, ex : "7 ROUGE", "+2 BLEU", "+4" */
 void afficher_carte(Carte c) {
-    /* TODO */
+    char *noms[4] = {"ROUGE", "BLEU", "VERT", "JAUNE"};
+
+    switch (c.valeur) {
+        case PLUS2 :     printf("+2"); break;
+        case INVERSION : printf("Inversion"); break;
+        case PASSE :     printf("Passe"); break;
+        case PLUS4 :     printf("+4"); break;
+        case JOKER :     printf("Joker"); break;
+        default :        printf("%d", c.valeur);
+    }
+
+    if (c.couleur != NOIR) {
+        printf(" %s", noms[c.couleur]);
+    }
 }
 
 /* Affiche dans le terminal : carte du dessus, couleur a jouer,
