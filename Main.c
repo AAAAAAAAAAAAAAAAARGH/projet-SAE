@@ -358,7 +358,61 @@ int lire_choix(Partie *p, int indices[]) {
 
 /* 11 - Deroule le tour du joueur courant, renvoie 1 s'il a gagne */
 int tour_de_jeu(Partie *p) {
+    int i, nb, jouable;
+    int indices[NB_CARTES];
+    Carte c;
+    Paquet *main_j = &p->joueurs[p->courant];
 
+    /* le joueur a-t-il une carte jouable ? */
+    jouable = 0;
+    for (i = 0; i < main_j->nb; i++) {
+        if (carte_jouable(p, main_j->cartes[i])) {
+            jouable = 1;
+        }
+    }
+
+    /* +2 / +4 en attente et rien pour surencherir : il pioche le cumul */
+    if (p->cumul > 0 && !jouable) {
+        printf("Vous piochez %d cartes.\n", p->cumul);
+        for (i = 0; i < p->cumul; i++) {
+            if (p->pioche.nb == 0 && p->puits.nb <= 1) {
+                break;    /* plus aucune carte a piocher */
+            }
+            main_j->cartes[main_j->nb] = piocher(p);
+            main_j->nb++;
+        }
+        p->cumul = 0;
+        return 0;
+    }
+
+    /* aucune carte jouable : il pioche jusqu'a pouvoir jouer */
+    while (!jouable) {
+        if (p->pioche.nb == 0 && p->puits.nb <= 1) {
+            printf("Plus de cartes a piocher, vous passez votre tour.\n");
+            return 0;
+        }
+        c = piocher(p);
+        main_j->cartes[main_j->nb] = c;
+        main_j->nb++;
+        printf("Vous piochez : ");
+        afficher_carte(c);
+        printf("\n");
+        if (carte_jouable(p, c)) {
+            jouable = 1;
+            afficher_jeu(p);
+        }
+    }
+
+    /* le joueur pose ses cartes */
+    nb = lire_choix(p, indices);
+    poser_cartes(p, indices, nb);
+
+    if (main_j->nb == 1) {
+        printf("UNO !\n");
+    }
+    if (main_j->nb == 0) {
+        return 1;
+    }
     return 0;
 }
 
