@@ -236,7 +236,72 @@ void joueur_suivant(Partie *p) {
 
 /* 9 - Pose les cartes choisies sur le puits et applique leur effet */
 void poser_cartes(Partie *p, int indices[], int nb) {
+    int i, j, tmp, couleur;
+    Carte choisies[NB_CARTES];
+    Carte c;
+    Paquet *main_j = &p->joueurs[p->courant];
 
+    /* 1. on recupere les cartes dans l'ordre choisi par le joueur */
+    for (i = 0; i < nb; i++) {
+        choisies[i] = main_j->cartes[indices[i]];
+    }
+
+    /* 2. on trie les indices du plus grand au plus petit */
+    for (i = 0; i < nb - 1; i++) {
+        for (j = 0; j < nb - 1 - i; j++) {
+            if (indices[j] < indices[j + 1]) {
+                tmp = indices[j];
+                indices[j] = indices[j + 1];
+                indices[j + 1] = tmp;
+            }
+        }
+    }
+
+    /* 3. on enleve les cartes de la main (en decalant les suivantes) */
+    for (i = 0; i < nb; i++) {
+        for (j = indices[i]; j < main_j->nb - 1; j++) {
+            main_j->cartes[j] = main_j->cartes[j + 1];
+        }
+        main_j->nb--;
+    }
+
+    /* 4. on pose les cartes sur le puits : la derniere choisie est sur le dessus */
+    for (i = 0; i < nb; i++) {
+        p->puits.cartes[p->puits.nb] = choisies[i];
+        p->puits.nb++;
+    }
+
+    /* 5. effet des cartes */
+    c = choisies[nb - 1];
+    p->couleur = c.couleur;
+
+    switch (c.valeur) {
+        case PLUS2 :
+            p->cumul = p->cumul + 2 * nb;
+            break;
+        case PLUS4 :
+            p->cumul = p->cumul + 4 * nb;
+            break;
+        case INVERSION :
+            for (i = 0; i < nb; i++) {
+                p->sens = -p->sens;
+            }
+            break;
+        case PASSE :
+            for (i = 0; i < nb; i++) {
+                joueur_suivant(p);
+            }
+            break;
+    }
+
+    /* 6. carte incolore : le joueur choisit la couleur */
+    if (c.couleur == NOIR) {
+        do {
+            printf("Choisissez la couleur (0 ROUGE, 1 BLEU, 2 VERT, 3 JAUNE) : ");
+            scanf("%d", &couleur);
+        } while (couleur < ROUGE || couleur > JAUNE);
+        p->couleur = couleur;
+    }
 }
 
 /* 10 - Demande au joueur les cartes a poser, renvoie leur nombre */
