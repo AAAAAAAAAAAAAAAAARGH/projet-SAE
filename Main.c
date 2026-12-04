@@ -127,26 +127,6 @@ void init_partie(Partie *p, int nb_joueurs) {
     p->sens = 1;
     p->cumul = 0;
 }
-/* 1 si la carte peut etre posee :
-   - si cumul > 0 : +2 ou +4 sur un +2, seulement +4 sur un +4
-   - sinon : meme couleur, meme valeur, ou carte NOIR */
-int carte_jouable(Partie *p, Carte c) {
-    /* TODO */
-    return 0;
-}
-
-/* Passe au joueur suivant selon le sens */
-void joueur_suivant(Partie *p) {
-    /* TODO */
-}
-
-/* Pose les nb cartes choisies (meme valeur) sur le puits et applique l'effet :
-   +2 -> cumul += 2*nb, +4 -> cumul += 4*nb + choix couleur,
-   joker -> choix couleur (scanf), inversion -> sens change, passe -> saute nb joueurs.
-   Astuce : retirer les cartes de la main de l'indice le plus grand au plus petit */
-void poser_cartes(Partie *p, int indices[], int nb) {
-    /* TODO */
-}
 
 /* 5 - Affiche une carte, ex : "7 ROUGE", "+2 BLEU", "+4" */
 void afficher_carte(Carte c) {
