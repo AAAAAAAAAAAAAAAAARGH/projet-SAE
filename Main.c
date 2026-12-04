@@ -64,7 +64,34 @@ void melanger(Paquet *pq) {
 
 /* 2 - Cree les 60 cartes dans la pioche puis les melange */
 void creer_paquet(Partie *p) {
+    int couleur, valeur, i;
+    Carte c;
 
+    p->pioche.nb = 0;
+
+    /* 4 couleurs x 13 cartes (0 a 9, +2, inversion, passe) */
+    for (couleur = ROUGE; couleur <= JAUNE; couleur++) {
+        for (valeur = 0; valeur <= PASSE; valeur++) {
+            c.couleur = couleur;
+            c.valeur = valeur;
+            p->pioche.cartes[p->pioche.nb] = c;
+            p->pioche.nb++;
+        }
+    }
+
+    /* 4 cartes +4 et 4 jokers, incolores */
+    for (i = 0; i < 4; i++) {
+        c.couleur = NOIR;
+        c.valeur = PLUS4;
+        p->pioche.cartes[p->pioche.nb] = c;
+        p->pioche.nb++;
+
+        c.valeur = JOKER;
+        p->pioche.cartes[p->pioche.nb] = c;
+        p->pioche.nb++;
+    }
+
+    melanger(&p->pioche);
 }
 
 /* 3 - Renvoie la carte du dessus de la pioche
