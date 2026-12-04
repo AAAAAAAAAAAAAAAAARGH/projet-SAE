@@ -306,8 +306,54 @@ void poser_cartes(Partie *p, int indices[], int nb) {
 
 /* 10 - Demande au joueur les cartes a poser, renvoie leur nombre */
 int lire_choix(Partie *p, int indices[]) {
+    int nb, i, j, valide;
+    Paquet *main_j = &p->joueurs[p->courant];
 
-    return 0;
+    do {
+        valide = 1;
+
+        printf("Combien de cartes voulez-vous poser ? ");
+        scanf("%d", &nb);
+        if (nb < 1 || nb > main_j->nb) {
+            printf("Nombre invalide.\n");
+            valide = 0;
+        }
+
+        for (i = 0; i < nb && valide; i++) {
+            printf("Numero de la carte %d : ", i + 1);
+            scanf("%d", &indices[i]);
+
+            /* le numero doit exister dans la main */
+            if (indices[i] < 0 || indices[i] >= main_j->nb) {
+                printf("Cette carte n'existe pas.\n");
+                valide = 0;
+            }
+            /* pas deux fois la meme carte */
+            for (j = 0; j < i && valide; j++) {
+                if (indices[j] == indices[i]) {
+                    printf("Carte deja choisie.\n");
+                    valide = 0;
+                }
+            }
+        }
+
+        if (valide) {
+            /* la premiere carte doit etre jouable */
+            if (!carte_jouable(p, main_j->cartes[indices[0]])) {
+                printf("Vous ne pouvez pas poser cette carte.\n");
+                valide = 0;
+            }
+            /* toutes les cartes doivent avoir la meme valeur */
+            for (i = 1; i < nb && valide; i++) {
+                if (main_j->cartes[indices[i]].valeur != main_j->cartes[indices[0]].valeur) {
+                    printf("Les cartes doivent etre identiques.\n");
+                    valide = 0;
+                }
+            }
+        }
+    } while (!valide);
+
+    return nb;
 }
 
 /* 11 - Deroule le tour du joueur courant, renvoie 1 s'il a gagne */
