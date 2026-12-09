@@ -404,3 +404,33 @@ int tour_de_jeu(Partie *p) {
     }
     return 0;
 }
+
+/* ===================== MAIN ===================== */
+
+/* 12 - Boucle principale du jeu */
+int main(void) {
+    Partie p;
+    int nb_joueurs, gagnant, fini;
+
+    srand(time(NULL));
+
+    do {
+        printf("Nombre de joueurs (2 a %d) : ", NB_JOUEURS_MAX);
+        scanf("%d", &nb_joueurs);
+    } while (nb_joueurs < 2 || nb_joueurs > NB_JOUEURS_MAX);
+
+    init_partie(&p, nb_joueurs);
+
+    fini = 0;
+    while (!fini) {
+        afficher_jeu(&p);
+        gagnant = p.courant;
+        fini = tour_de_jeu(&p);
+        if (!fini) {
+            joueur_suivant(&p);
+        }
+    }
+
+    printf("\nLe joueur %d a gagne !\n", gagnant + 1);
+    return 0;
+}
