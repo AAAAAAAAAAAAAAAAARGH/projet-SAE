@@ -323,12 +323,10 @@ int lire_choix(Partie *p, int indices[]) {
             printf("Numero de la carte %d : ", i + 1);
             scanf("%d", &indices[i]);
 
-            /* le numero doit exister dans la main */
             if (indices[i] < 0 || indices[i] >= main_j->nb) {
                 printf("Cette carte n'existe pas.\n");
                 valide = 0;
             }
-            /* pas deux fois la meme carte */
             for (j = 0; j < i && valide; j++) {
                 if (indices[j] == indices[i]) {
                     printf("Carte deja choisie.\n");
@@ -338,12 +336,10 @@ int lire_choix(Partie *p, int indices[]) {
         }
 
         if (valide) {
-            /* la premiere carte doit etre jouable */
             if (!carte_jouable(p, main_j->cartes[indices[0]])) {
                 printf("Vous ne pouvez pas poser cette carte.\n");
                 valide = 0;
             }
-            /* toutes les cartes doivent avoir la meme valeur */
             for (i = 1; i < nb && valide; i++) {
                 if (main_j->cartes[indices[i]].valeur != main_j->cartes[indices[0]].valeur) {
                     printf("Les cartes doivent etre identiques.\n");
