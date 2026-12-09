@@ -294,7 +294,6 @@ void poser_cartes(Partie *p, int indices[], int nb) {
             break;
     }
 
-    /* 6. carte incolore : le joueur choisit la couleur */
     if (c.couleur == NOIR) {
         do {
             printf("Choisissez la couleur (0 ROUGE, 1 BLEU, 2 VERT, 3 JAUNE) : ");
@@ -304,7 +303,6 @@ void poser_cartes(Partie *p, int indices[], int nb) {
     }
 }
 
-/* 10 - Demande au joueur les cartes a poser, renvoie leur nombre */
 int lire_choix(Partie *p, int indices[]) {
     int nb, i, j, valide;
     Paquet *main_j = &p->joueurs[p->courant];
@@ -352,14 +350,12 @@ int lire_choix(Partie *p, int indices[]) {
     return nb;
 }
 
-/* 11 - Deroule le tour du joueur courant, renvoie 1 s'il a gagne */
 int tour_de_jeu(Partie *p) {
     int i, nb, jouable;
     int indices[NB_CARTES];
     Carte c;
     Paquet *main_j = &p->joueurs[p->courant];
 
-    /* le joueur a-t-il une carte jouable ? */
     jouable = 0;
     for (i = 0; i < main_j->nb; i++) {
         if (carte_jouable(p, main_j->cartes[i])) {
@@ -367,7 +363,6 @@ int tour_de_jeu(Partie *p) {
         }
     }
 
-    /* +2 / +4 en attente et rien pour surencherir : il pioche le cumul */
     if (p->cumul > 0 && !jouable) {
         printf("Vous piochez %d cartes.\n", p->cumul);
         for (i = 0; i < p->cumul; i++) {
@@ -381,7 +376,6 @@ int tour_de_jeu(Partie *p) {
         return 0;
     }
 
-    /* aucune carte jouable : il pioche jusqu'a pouvoir jouer */
     while (!jouable) {
         if (p->pioche.nb == 0 && p->puits.nb <= 1) {
             printf("Plus de cartes a piocher, vous passez votre tour.\n");
@@ -399,7 +393,6 @@ int tour_de_jeu(Partie *p) {
         }
     }
 
-    /* le joueur pose ses cartes */
     nb = lire_choix(p, indices);
     poser_cartes(p, indices, nb);
 
@@ -409,35 +402,5 @@ int tour_de_jeu(Partie *p) {
     if (main_j->nb == 0) {
         return 1;
     }
-    return 0;
-}
-
-/* ===================== MAIN ===================== */
-
-/* 12 - Boucle principale du jeu */
-int main(void) {
-    Partie p;
-    int nb_joueurs, gagnant, fini;
-
-    srand(time(NULL));
-
-    do {
-        printf("Nombre de joueurs (2 a %d) : ", NB_JOUEURS_MAX);
-        scanf("%d", &nb_joueurs);
-    } while (nb_joueurs < 2 || nb_joueurs > NB_JOUEURS_MAX);
-
-    init_partie(&p, nb_joueurs);
-
-    fini = 0;
-    while (!fini) {
-        afficher_jeu(&p);
-        gagnant = p.courant;
-        fini = tour_de_jeu(&p);
-        if (!fini) {
-            joueur_suivant(&p);
-        }
-    }
-
-    printf("\nLe joueur %d a gagne !\n", gagnant + 1);
     return 0;
 }
